@@ -201,8 +201,8 @@ body.case #home{display:none}body.case #case{display:block}
 <header class="hero"><div class="wrap">
 <div>
 <p class="eyebrow">Brand Marketer · 4년차 · 인하우스 / 에이전시 / 크리에이터</p>
-<h1>안녕하세요,<br>따뜻한 마케터<br>배기수입니다.</h1>
-<p class="lead">시원아이웨어와 내셔널지오그래픽에서 인하우스 브랜드 마케터로 일했고, 이후 에이전시를 운영하며 시리즈, 헨리코튼, 멘토스 등 10개 브랜드의 캠페인을 맡았습니다. 이제 다시 한 브랜드 안에서, 그 브랜드를 오래 키워가는 일을 하고 싶습니다.</p>
+<h1>섭외부터 현장, 리포트까지<br>끝까지 직접 하는 마케터<br>배기수입니다.</h1>
+<p class="lead">시원아이웨어와 내셔널지오그래픽에서 인하우스 브랜드 마케터로 일했고, 이후 에이전시를 운영하며 시리즈, 헨리코튼, 멘토스 등 10여 개 브랜드의 캠페인을 맡았습니다. 인플루언서 섭외와 가이드 기획, 현장 운영, 결과 리포트까지 한 사람이 맡아 진행합니다.</p>
 <div class="btns"><a class="btn fill" href="#/" data-go="work">대표 프로젝트 보기</a><a class="btn" href="BAEKISOO_Portfolio.pdf" target="_blank" rel="noopener">포트폴리오 PDF</a><a class="btn" href="mailto:mynameisyours@naver.com">메일 보내기</a></div>
 </div>
 </div></header>
@@ -272,11 +272,11 @@ function card(w,big){return `<a class="card" href="#/work/${w.id}"><div class="p
 <div class="meta"><span>${tg(w)}${w.brand}</span><span>${w.when}</span></div><h3>${w.title}</h3><p class="hook">${w.hook}</p>${big?kpi(w,3):''}</a>`}
 function home(){
  $('#feat').innerHTML=WORK.filter(w=>w.featured).map(w=>card(w,true)).join('');
- const rest=WORK.filter(w=>!w.featured);
+ const rest=WORK.filter(w=>!w.featured&&!w.archived);
  const fl=$('#filters');const cats=['전체',...Object.values(CATS)];
  const draw=c=>{const L=rest.filter(w=>c==='전체'||CATS[w.cat]===c);$('#mlist').innerHTML=L.map(w=>card(w,false)).join('');$('#mcount').textContent=L.length+'개 프로젝트';[...fl.children].forEach(b=>b.classList.toggle('on',b.textContent===c))};
  fl.innerHTML=cats.map(c=>`<button type="button">${c}</button>`).join('');fl.onclick=e=>{if(e.target.tagName==='BUTTON')draw(e.target.textContent)};draw('전체');
- $('#arch').innerHTML=ARCHIVE.map((a,i)=>`<a href="javascript:void(0)" data-lb="${a.img}">${im(a.img)}<div><b>${a.t}</b><span>${a.d}</span></div><em>${a.o}</em></a>`).join('');
+ $('#arch').innerHTML=WORK.filter(w=>w.archived).map(w=>`<a href="#/work/${w.id}">${im(w.cover)}<div><b>${w.title}</b><span>${w.brand} · ${w.when}</span></div><em>${w.org}</em></a>`).join('')+ARCHIVE.map((a,i)=>`<a href="javascript:void(0)" data-lb="${a.img}">${im(a.img)}<div><b>${a.t}</b><span>${a.d}</span></div><em>${a.o}</em></a>`).join('');
 }
 function casePage(id){
  const i=WORK.findIndex(w=>w.id===id);if(i<0){location.hash='#/';return}
